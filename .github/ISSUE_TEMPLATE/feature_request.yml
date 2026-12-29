@@ -1,33 +1,33 @@
-name: 功能建议 · Feature request
-description: 说明使用场景、希望解决的问题和验收方法
+name: Feature request · English
+description: Describe a use case, the problem, and how to verify the proposed change.
 title: "[Feature] "
 body:
   - type: markdown
     attributes:
       value: |
-        请先搜索相似建议。示例请使用虚构数据，勿填写账号、密钥和内部地址。
+        Search for similar suggestions first. Use fictional data and omit account details, keys, and internal addresses.
   - type: input
     id: component
     attributes:
-      label: 项目或模块
-      placeholder: 例如 API、探针、CLI、SDK 或开发者文档
+      label: Project or component
+      placeholder: API, Probe, CLI, SDK, or developer documentation
     validations:
       required: true
   - type: textarea
     id: problem
     attributes:
-      label: 使用场景与当前困难
-      description: 你想完成什么？在哪一步遇到了限制？
+      label: Use case and current limitation
+      description: What are you trying to do? Where do you get stuck?
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: 期望行为与验收方法
-      description: 举一个输入、操作和预期输出的例子。
+      label: Expected behavior and how to verify it
+      description: Give an example of the input, action, and expected output.
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: 现有替代方案和兼容性要求
+      label: Alternatives and compatibility requirements

@@ -1,0 +1,41 @@
+name: 不具合報告 · 日本語
+description: 再現可能な不具合、導入時の問題、ドキュメントの誤りを報告します。
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        既存の Issue を検索し、認証情報、内部アドレス、ノード識別子を取り除いてください。
+        脆弱性の疑いがある場合は[セキュリティポリシー](https://github.com/17ce-com/.github/blob/master/SECURITY.ja.md)に沿って非公開で報告してください。
+  - type: input
+    id: component
+    attributes:
+      label: 対象プロジェクトとバージョン
+      placeholder: Probe v4、API ドキュメントの URL、コミット ID など
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: 操作を順に記載してください。文書の誤りの場合は該当する節と原文をお知らせください。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待した結果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の結果
+      description: 必要に応じて機密情報を除いたエラー、ログ、スクリーンショットを添付してください。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 実行環境
+      description: OS、アーキテクチャ、導入方法、発生日時とタイムゾーン、地域、通信事業者、IP バージョンなど、関連する情報を記載してください。

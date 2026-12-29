@@ -1,39 +1,43 @@
-# 17CE 仓库维护指南
+# 17CE maintainer guide
 
-## 组织首页与社区文件
+**English** · [简体中文](maintainers.zh.md) · [日本語](maintainers.ja.md)
 
-组织主页使用公开仓库 `17ce-com/.github` 默认分支上的 [profile/README.md](../profile/README.md)。根目录 [README](../README.md) 服务于维护者。两者随默认分支更新，无需部署文档服务器或发布镜像。
+## Organization profile and community files
 
-- 使用官网的 17CE 标识和项目名称。面向用户的文档优先说明要完成的任务，再给出操作、预期结果和故障排查方法。
-- 新项目有可用的公开入口后再加入导航。未公开的产品可指向官方使用手册或下载页。只有代码、权限或发布周期需要独立维护时才考虑拆仓。
-- 组织首页及共享文件指回本仓库时使用完整 GitHub 链接。默认分支改名时同步更新链接与检查脚本。
+GitHub displays [profile/README.md](../profile/README.md) from the default branch of the public `17ce-com/.github` repository. The [root README](../README.md) is for maintainers. Both update with the default branch, without a separate site deployment or image release.
 
-| 文件 | GitHub 的处理方式 |
+English is the default. Use `.zh.md` for Simplified Chinese and `.ja.md` for Japanese. Keep instructions, examples, and links in sync across all three versions. Issue forms use `.yml`, `_zh.yml`, and `_ja.yml`, respectively.
+
+- Use the official 17CE logo and project names. Start with the reader's task, then describe the steps, expected results, and troubleshooting.
+- Add projects to the directory once a public resource is available. Link to official manuals or downloads for products without public source code. Split repositories only when code, permissions, or release schedules need separate management.
+- Use absolute GitHub URLs in the profile and shared files. Update links and tests together if the default branch changes.
+
+| File | How GitHub uses it |
 | --- | --- |
-| `CONTRIBUTING.md`、`SECURITY.md`、`CODE_OF_CONDUCT.md` 和 PR 模板 | 目标仓库缺少对应文件时使用组织默认值。仓库自己的同类文件优先。 |
-| `.github/ISSUE_TEMPLATE/` | 目标仓库在该目录下有任何文件时，整套组织默认 Issue 模板和配置都会被覆盖。需要定制时一并检查两份表单和 `config.yml`。 |
-| README、LICENSE、Actions 工作流 | 各项目单独提交。组织默认文件不会随其他仓库的克隆或安装包一同分发。 |
+| `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and the PR template | The target repository's own file takes precedence. Otherwise GitHub uses the organization default for that file. |
+| `.github/ISSUE_TEMPLATE/` | Any file in this directory in the target repository overrides the entire default set. Review all languages and `config.yml` together when customizing forms. |
+| README, LICENSE, and Actions workflows | Commit these in each project. Clones and packages of other repositories do not include the organization defaults. |
 
-首次发布或修改共享文件后，用未登录视角检查[组织首页](https://github.com/17ce-com)，再到一个没有覆盖文件的项目查看新建 Issue 页、PR 编辑页和 Security 页。确认反馈入口正确即可，无需提交测试内容。发布前确认官网客服能够转接安全及行为规范报告。公开仓库建议启用 GitHub 私密漏洞报告。
+Before publishing, confirm support can route security and conduct reports. Enable private vulnerability reporting for public repositories where possible. After publishing shared changes, check the [organization profile](https://github.com/17ce-com) while signed out. In a repository that uses the defaults, inspect the issue chooser, PR editor, and Security page. No test submission is needed.
 
-参考 [GitHub 组织主页说明](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/customizing-your-organizations-profile)和[默认社区文件规则](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file)。
+See GitHub's guides to [organization profiles](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/customizing-your-organizations-profile) and [default community files](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file).
 
-## 项目接入清单
+## Project checklist
 
-- [ ] README 说明项目定位、适用场景、主要功能、支持平台和前置依赖，提供可复制的最小示例与成功判据。
-- [ ] 记录本地开发、测试、配置、部署、升级和回退步骤。配置示例使用虚构值，注明状态目录、备份方式和兼容性限制。
-- [ ] 由项目权利人确认授权范围，在项目根目录放置对应 LICENSE。引用外部资源时保留适用的声明。
-- [ ] 核对贡献、安全和行为规范入口。需要专门的支持版本或报告渠道时，在项目内提供覆盖文件。
-- [ ] 在 PR 和默认分支运行格式、静态检查与自动化测试。使用锁定的依赖和测试数据，PR 验证仅赋予读取权限。
-- [ ] 可交付的二进制、包或镜像在 PR 中只构建验证。发布作业仅在受信任的分支或标签运行，通过测试后才授予所需的写权限。
+- [ ] Explain purpose, use cases, features, supported platforms, and prerequisites in the README. Include a runnable example and its expected result.
+- [ ] Document development, tests, configuration, deployment, upgrades, and rollback. Use fictional values and describe state directories, backups, and compatibility limits.
+- [ ] Confirm licensing with the rights holders, add LICENSE at the project root, and preserve applicable third-party notices.
+- [ ] Verify contribution, security, and conduct links. Override policies locally for project-specific support periods or reporting channels.
+- [ ] Run formatting, static checks, and automated tests on PRs and the default branch. Use locked dependencies, test data, and read-only PR permissions.
+- [ ] Build binaries, packages, or images for verification on PRs. Run publishing jobs only on trusted branches or tags and grant the necessary write permissions after tests pass.
 
-## 版本与发布
+## Versioning and releases
 
-对有独立发布物的项目，沿用项目已公布的兼容性约定。新项目可采用 `v主版本.次版本.修订号`，分别表示不兼容变更、兼容的新功能和兼容的修复。预发布可使用 `v1.2.0-rc.1`。
+Follow each project's published compatibility promises. New projects can use `vMAJOR.MINOR.PATCH` for breaking changes, backward-compatible features, and backward-compatible fixes, respectively. A release candidate might be `v1.2.0-rc.1`.
 
-1. **准备**　从通过 CI 的提交生成变更说明，列出用户影响、最低版本、配置变化、迁移和回退步骤。确认版本号没有被使用。
-2. **构建**　在已审核的提交上创建版本标签。按项目需要构建各目标平台的产物，在干净环境中验证安装、启动和版本输出。
-3. **发布**　核对标签与提交、包名和目标仓库。发布 GitHub Release，附变更说明、下载地址和校验和或镜像摘要，并更新文档。
-4. **回退**　遇到故障时暂停分发并标明受影响版本，按记录的摘要或版本恢复上一稳定产物。修复后发新版本，保留原标签与历史记录。
+1. **Prepare** release notes from a commit that passed CI. Cover user impact, minimum versions, configuration changes, migration, and rollback. Check that the version is unused.
+2. **Build** from a tag on the reviewed commit. Verify installation, startup, and version output for each target platform in a clean environment.
+3. **Publish** after checking the tag, commit, package name, and destination. Include release notes, download links, and checksums or image digests in the GitHub Release. Update the documentation.
+4. **Roll back** by pausing distribution, marking affected versions, and restoring the previous stable artifact by version or digest. Publish fixes under a new version and preserve existing tags and history.
 
-本仓库仅维护文档和模板。若默认文件出现问题，通过回退相关提交的 PR 恢复，并重新核对组织首页及模板。
+This repository contains documentation and templates. To recover from a faulty change, open a PR reverting the affected commit and recheck the profile and templates.

@@ -1,22 +1,24 @@
-# 17CE 安全报告政策
+# 17CE security policy
 
-如果问题可能导致未授权访问、凭据泄露、用户数据暴露或节点被滥用，请私下报告。请勿在公开 Issue、PR、评论或截图中披露漏洞细节。
+**English** · [简体中文](https://github.com/17ce-com/.github/blob/master/SECURITY.zh.md) · [日本語](https://github.com/17ce-com/.github/blob/master/SECURITY.ja.md)
 
-## 如何私下联系
+Report suspected unauthorized access, exposed credentials or user data, and misuse of probes privately. Keep vulnerability details out of public issues, pull requests, comments, and screenshots.
 
-1. 在受影响仓库的 **Security → Advisories** 页面查找 **Report a vulnerability**。如已启用，请通过该入口提交私密报告。
-2. 若没有此按钮、无法访问仓库或涉及线上服务，请通过 [17CE 官网](https://www.17ce.com/)底部的在线客服，请求转交安全负责人。首次只说明受影响的产品和可联系的方式。确认私密接收渠道后再发送技术细节。
+## Report privately
 
-若凭据已经公开，请立即撤销或轮换，并联系维护者处理已公开的内容。删除评论无法使泄露的凭据失效。
+1. In the affected repository, open **Security → Advisories**. If **Report a vulnerability** is available, use it to submit a private report.
+2. If the button is missing, the repository is inaccessible, or the issue affects a hosted service, use the support chat at the bottom of the [17CE website](https://www.17ce.com/en). Ask to reach the security team. Initially share only the product name and how to contact you. Confirm a private channel before sending technical details.
 
-## 报告内容
+If credentials are already public, revoke or rotate them immediately and ask the maintainers to address the public content. Deleting a comment does not invalidate exposed credentials.
 
-- 受影响的产品、版本、部署方式和发现时间。
-- 可能造成的影响、触发条件，以及在自有或授权环境中观察到的最小复现步骤。
-- 已脱敏的证据和临时缓解措施（如有）。请勿附带真实密码、令牌、节点身份文件或他人数据。
+## What to include
 
-仅在授权范围内验证。遇到意外的数据访问时请停止操作，避免复制、修改或传播数据。
+- The affected product, version, deployment method, and time of discovery.
+- Potential impact, triggering conditions, and minimal steps observed in an environment you own or have permission to test.
+- Redacted evidence and any temporary mitigations. Exclude real passwords, tokens, node identity files, and other people's data.
 
-## 版本与披露
+Stay within the scope of your authorization. If you encounter unexpected data, stop without copying, modifying, or sharing it.
 
-请优先注明当前稳定版或默认分支的情况。旧版本仍可报告，具体支持范围以项目的安全政策为准。维护者应私下确认影响、协调修复与验证，再与报告者商定公告时间和署名方式。修复发布后，公告应说明受影响版本、升级路径和可行的缓解措施。
+## Supported versions and disclosure
+
+Where possible, describe the behavior on the latest stable release or default branch. Reports about older versions are welcome. Each project's policy defines its support scope. Maintainers should assess the impact privately, coordinate a fix and its verification, and agree on disclosure timing and credit with the reporter. After release, the advisory should list affected versions, upgrade steps, and available mitigations.

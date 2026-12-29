@@ -1,0 +1,33 @@
+name: 機能提案 · 日本語
+description: 利用場面、解決したい課題、実装後の確認方法をお知らせください。
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        類似の提案がないか検索してください。例には架空のデータを使い、アカウント情報、鍵、内部アドレスは記載しないでください。
+  - type: input
+    id: component
+    attributes:
+      label: プロジェクトまたは対象機能
+      placeholder: API、Probe、CLI、SDK、開発者向けドキュメントなど
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 利用場面と現在の課題
+      description: 何を実現したいですか。どの段階で困っていますか。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期待する動作と確認方法
+      description: 入力、操作、期待する出力の例を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 現在の代替手段と互換性の要件

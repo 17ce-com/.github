@@ -1,10 +1,12 @@
-# 17CE Probe 部署与维护
+# Deploy and maintain 17CE Probe
 
-17CE Probe 在服务器上接收并执行平台分配的网络检测任务，会消耗带宽。部署前请确认已获得服务器和网络所有者的许可。只需要测试网站时，直接使用 [17CE Platform](https://www.17ce.com/) 即可。
+**English** · [简体中文](probe.zh.md) · [日本語](probe.ja.md)
 
-## 用 Docker 启动一个新节点
+17CE Probe runs network tests assigned by the platform and consumes bandwidth. Get permission from the server and network owners before deploying. For a website speed test, use [17CE Platform](https://www.17ce.com/en) directly.
 
-准备一台安装了 Docker 的 Linux 主机，确认 `docker version` 能连接到服务端。以下示例取自[官方下载中心](https://www.17ce.com/download#probe-docker)的 Probe v4 安装说明，适用于首次部署。
+## Start a new probe with Docker
+
+On a Linux host with Docker installed, confirm that `docker version` can reach the Docker daemon. These commands follow the [official Probe v4 instructions](https://www.17ce.com/en/download#probe-docker) for a new installation.
 
 ```sh
 docker run -d --name 17ce-probe \
@@ -15,16 +17,16 @@ docker ps --filter name=17ce-probe
 docker logs --tail 50 17ce-probe
 ```
 
-确认状态持续为 `Up`，并通过日志检查是否反复重启或出现连接失败。若容器退出，用 `docker ps -a --filter name=17ce-probe` 查看退出状态，再检查日志、宿主机网络和数据卷权限。分享日志前移除节点标识、地址及凭据。
+Check that the container stays `Up`. Look for repeated restarts or connection failures in the logs. If it exits, run `docker ps -a --filter name=17ce-probe` to see its exit status, then check the logs, host network, and volume permissions. Remove node identifiers, addresses, and credentials before sharing logs.
 
-## 暂停、恢复与升级
+## Pause, resume, and upgrade
 
-- 暂停任务执行用 `docker stop 17ce-probe`，恢复用 `docker start 17ce-probe`。
-- 升级前记录现有镜像 ID 和启动参数，停机备份数据卷。重建时沿用 `17ce-probe-state` 挂载到 `/var/lib/17ce-probe`，保留节点身份。避免两个实例同时使用同一份状态。
-- `latest` 会变动。需要可重复部署时，记录已验证的镜像摘要，保留旧镜像和备份以便回退。重建后再次检查容器状态和日志。
+- Pause checks with `docker stop 17ce-probe` and resume with `docker start 17ce-probe`.
+- Before upgrading, record the image ID and startup options, stop the probe, and back up its volume. Mount the same `17ce-probe-state` volume at `/var/lib/17ce-probe` to preserve the node identity. Only one running instance should use that state.
+- The `latest` tag changes over time. For reproducible deployments, record the verified image digest and keep the previous image and backup for rollback. Check the container status and logs again after recreating it.
 
-## Linux 脚本与旧节点
+## Linux installer and older probes
 
-使用 systemd 的 x86_64 或 ARM64 Linux 主机也可以选择[官方安装脚本](https://www.17ce.com/download#probe)。执行前先审阅脚本。旧版 v3 节点请先备份，并按下载页确认自动迁移条件。多实例、容器和自定义安装需单独规划迁移。
+On x86_64 or ARM64 Linux with systemd, you can also use the [official installer](https://www.17ce.com/en/download#probe). Review the script before running it. Back up v3 nodes and check migration eligibility on the download page. Plan migrations separately for multi-instance, container, and custom installations.
 
-[返回开发者指南](README.md) · [报告部署问题](https://github.com/17ce-com/.github/issues/new?template=bug_report.yml)
+[Developer guide](README.md) · [Report a deployment issue](https://github.com/17ce-com/.github/issues/new?template=bug_report.yml)

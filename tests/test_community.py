@@ -13,6 +13,8 @@ TEMPLATES = ROOT / ".github/ISSUE_TEMPLATE"
 REPO = "https://github.com/17ce-com/.github"
 BLOB = f"{REPO}/blob/master/"
 PROFILE = ROOT / "profile/README.md"
+# Document suffix, website path, issue form suffix.
+LANGUAGES = (("", "/en", ""), (".zh", "", "_zh"), (".ja", "/ja", "_ja"))
 
 
 class Links(HTMLParser):
@@ -33,6 +35,10 @@ def read_yaml(name):
     return yaml.safe_load((TEMPLATES / name).read_text(encoding="utf-8"))
 
 
+def form_fields(fields):
+    return [(f["type"], f.get("id"), f.get("validations")) for f in fields]
+
+
 class CommunityTests(unittest.TestCase):
     def check_link(self, source, url):
         self.assertTrue(url, "Empty link")
@@ -49,7 +55,8 @@ class CommunityTests(unittest.TestCase):
             return
         else:
             self.assertTrue(
-                source.parent == ROOT / "docs" or source == ROOT / "README.md",
+                source.parent == ROOT / "docs"
+                or (source.parent == ROOT and source.name.startswith("README.")),
                 "Use absolute URLs in shared files and the profile",
             )
             target = source.parent / unquote(parts.path) if parts.path else source
@@ -63,35 +70,69 @@ class CommunityTests(unittest.TestCase):
                     with self.subTest(source=source.name, url=url):
                         self.check_link(source, url)
 
+    def test_language_switches(self):
+        for directory in (ROOT, ROOT / "docs", PROFILE.parent):
+            for default in directory.glob("*.md"):
+                if "." in default.stem:
+                    continue
+                versions = [
+                    default.with_suffix(f"{suffix}.md") for suffix, _, _ in LANGUAGES
+                ]
+                for source in versions:
+                    with self.subTest(source=source.relative_to(ROOT)):
+                        urls = Links(source.read_text(encoding="utf-8")).urls
+                        for other in versions:
+                            if other != source:
+                                absolute = BLOB + other.relative_to(ROOT).as_posix()
+                                self.assertTrue(
+                                    other.name in urls or absolute in urls,
+                                    f"Missing language link to {other.name}",
+                                )
+
     def test_profile_navigation(self):
-        links = Links(PROFILE.read_text(encoding="utf-8")).urls
-        required = {
-            "https://www.17ce.com/",
-            "https://www.17ce.com/download#probe",
-            "https://www.17ce.com/doc/api",
-            "https://blog.17ce.com/",
-            BLOB + "docs/README.md",
-            BLOB + "CONTRIBUTING.md",
-            BLOB + "SECURITY.md",
-            f"{REPO}/issues/new?template=bug_report.yml",
-            f"{REPO}/issues/new?template=feature_request.yml",
-        }
-        self.assertFalse(required - links, f"Missing navigation: {required - links}")
+        for suffix, prefix, form in LANGUAGES:
+            profile = PROFILE.with_suffix(f"{suffix}.md")
+            with self.subTest(profile=profile.name):
+                links = Links(profile.read_text(encoding="utf-8")).urls
+                site = "https://www.17ce.com" + prefix
+                required = {
+                    site if prefix else site + "/",
+                    site + "/download#probe",
+                    site + "/doc/api",
+                    "https://blog.17ce.com/",
+                    BLOB + f"docs/README{suffix}.md",
+                    BLOB + f"docs/probe{suffix}.md",
+                    BLOB + f"CONTRIBUTING{suffix}.md",
+                    BLOB + f"CODE_OF_CONDUCT{suffix}.md",
+                    BLOB + f"SECURITY{suffix}.md",
+                    f"{REPO}/issues/new?template=bug_report{form}.yml",
+                    f"{REPO}/issues/new?template=feature_request{form}.yml",
+                }
+                self.assertFalse(
+                    required - links, f"Missing navigation: {required - links}"
+                )
 
     def test_issue_forms(self):
-        for name in ("bug_report.yml", "feature_request.yml"):
-            with self.subTest(name=name):
-                fields = read_yaml(name)["body"]
-                inputs = [f for f in fields if f["type"] != "markdown"]
-                ids = [f["id"] for f in inputs]
-                self.assertEqual(len(ids), len(set(ids)), "Duplicate field ID")
-                self.assertTrue(
-                    any(f.get("validations", {}).get("required") for f in inputs)
-                )
-                for field in fields:
-                    if field["type"] == "markdown":
-                        for url in Links(field["attributes"]["value"]).urls:
-                            self.check_link(TEMPLATES / name, url)
+        for kind in ("bug_report", "feature_request"):
+            default = read_yaml(f"{kind}.yml")["body"]
+            for suffix, _, form in LANGUAGES:
+                name = f"{kind}{form}.yml"
+                with self.subTest(name=name):
+                    fields = read_yaml(name)["body"]
+                    self.assertEqual(form_fields(fields), form_fields(default))
+                    ids = [f["id"] for f in fields if f["type"] != "markdown"]
+                    self.assertEqual(len(ids), len(set(ids)), "Duplicate field ID")
+                    self.assertTrue(
+                        any(f.get("validations", {}).get("required") for f in fields)
+                    )
+                    urls = set()
+                    for field in fields:
+                        if field["type"] == "markdown":
+                            urls.update(Links(field["attributes"]["value"]).urls)
+                    if kind == "bug_report":
+                        self.assertIn(BLOB + f"SECURITY{suffix}.md", urls)
+                    for url in urls:
+                        self.check_link(TEMPLATES / name, url)
 
     def test_feedback_channels(self):
         config = read_yaml("config.yml")

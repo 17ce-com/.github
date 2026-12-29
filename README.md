@@ -1,22 +1,24 @@
-# 17CE · GitHub 组织与开发者文档
+# 17CE · GitHub community and developer documentation
 
-这里维护 [17CE 组织首页](profile/README.md)、开发者指南和组织默认的社区协作文件。想测试网站、部署探针或接入 API？从[开发者指南](docs/README.md)开始。
+**English** · [简体中文](README.zh.md) · [日本語](README.ja.md)
 
-[官方网站](https://www.17ce.com/) · [技术博客](https://blog.17ce.com/) · [公开仓库](https://github.com/orgs/17ce-com/repositories) · [反馈问题](https://github.com/17ce-com/.github/issues/new/choose)
+This repository hosts the [17CE organization profile](profile/README.md), developer documentation, and default community files. To test a website, deploy a probe, or integrate an API, start with the [developer guide](docs/README.md).
 
-## 维护入口
+[Website](https://www.17ce.com/en) · [Blog (中文)](https://blog.17ce.com/) · [Public repositories](https://github.com/orgs/17ce-com/repositories) · [Send feedback](https://github.com/17ce-com/.github/issues/new/choose)
 
-| 要做的事 | 修改位置 |
+## Where to make changes
+
+| Task | Files |
 | --- | --- |
-| 更新组织介绍、Logo 和项目导航 | [profile/README.md](profile/README.md) |
-| 补充接入示例、使用与部署说明 | [开发者指南](docs/README.md) · [Probe 部署](docs/probe.md) |
-| 维护项目标准、CI 和发布流程 | [维护者指南](docs/maintainers.md) · [GitHub Actions](.github/workflows/ci.yml) |
-| 更新协作规范 | [贡献指南](CONTRIBUTING.md) · [社区行为规范](CODE_OF_CONDUCT.md) · [安全报告政策](SECURITY.md) |
-| 修改反馈和评审表单 | [问题反馈](.github/ISSUE_TEMPLATE/bug_report.yml) · [功能建议](.github/ISSUE_TEMPLATE/feature_request.yml) · [反馈渠道](.github/ISSUE_TEMPLATE/config.yml) · [PR 模板](.github/PULL_REQUEST_TEMPLATE.md) |
+| Update the introduction, logo, or project directory | [Organization profile](profile/README.md) |
+| Add integration examples or deployment instructions | [Developer guide](docs/README.md) · [Probe deployment](docs/probe.md) |
+| Maintain project standards, CI, and releases | [Maintainer guide](docs/maintainers.md) · [GitHub Actions](.github/workflows/ci.yml) |
+| Update community policies | [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md) |
+| Edit feedback forms and review prompts | [Bug report](.github/ISSUE_TEMPLATE/bug_report.yml) · [Feature request](.github/ISSUE_TEMPLATE/feature_request.yml) · [Contact options](.github/ISSUE_TEMPLATE/config.yml) · [PR template](.github/PULL_REQUEST_TEMPLATE.md) |
 
-## 本地快速开始
+## Run checks locally
 
-在仓库根目录使用 Python 3.13 和 Git。以下命令适用于 macOS 和 Linux，首次运行需要下载检查依赖。
+Use Git and Python 3.13. Run these commands from the repository root on macOS or Linux. The first run downloads the dependencies.
 
 ```sh
 python3.13 -m venv .venv
@@ -25,10 +27,10 @@ python -m pip install -r requirements.txt
 sh check.sh
 ```
 
-检查覆盖 Python 代码风格、GitHub Actions 和 Issue 模板格式、本地文档链接与组织首页导航。预览 Markdown 时请同时检查浅色和深色主题。外部站点由维护者在更改链接时手动核验。
+The checks cover Python style, GitHub Actions and issue form schemas, local links, language switching, and profile navigation. Preview Markdown in both light and dark themes. Verify external links manually when you change them.
 
-## 生效范围
+## Scope and licensing
 
-GitHub 从公开的 `17ce-com/.github` 默认分支读取组织首页与默认社区文件。其他仓库可覆盖默认文件。项目 README、许可证和工作流需要各仓库独立维护，详见[维护者指南](docs/maintainers.md)。
+GitHub reads the profile and default community files from the default branch of the public `17ce-com/.github` repository. Individual repositories can override these files and maintain their own README, license, and workflows. See the [maintainer guide](docs/maintainers.md).
 
-本仓库的原创文档、模板和检查脚本采用 [MIT 许可证](LICENSE)。该许可不涵盖其他仓库、外链内容、品牌标识或引用的产品。
+The [MIT License](LICENSE) applies to the original documentation, templates, and checks in this repository. Other repositories, linked content, brand assets, and referenced products are outside its scope.

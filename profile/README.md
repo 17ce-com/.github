@@ -1,28 +1,30 @@
 <p align="center">
-  <a href="https://www.17ce.com/"><img src="https://www.17ce.com/brand/17ce-mark.png" width="76" alt="17CE"></a>
+  <a href="https://www.17ce.com/en"><img src="https://www.17ce.com/brand/17ce-mark.png" width="76" alt="17CE"></a>
 </p>
-<h1 align="center">17CE · 全球网络检测与监控</h1>
+<h1 align="center">17CE · Global Network Testing and Monitoring</h1>
+
+<p align="center"><strong>English</strong> · <a href="https://github.com/17ce-com/.github/blob/master/profile/README.zh.md">简体中文</a> · <a href="https://github.com/17ce-com/.github/blob/master/profile/README.ja.md">日本語</a></p>
 
 <p align="center">
-  <a href="https://www.17ce.com/">在线检测</a> ·
-  <a href="https://github.com/17ce-com/.github/blob/master/docs/README.md">开发者指南</a> ·
-  <a href="https://www.17ce.com/status">服务状态</a> ·
-  <a href="https://blog.17ce.com/">技术博客</a>
+  <a href="https://www.17ce.com/en">Test a website</a> ·
+  <a href="https://github.com/17ce-com/.github/blob/master/docs/README.md">Developer guide</a> ·
+  <a href="https://www.17ce.com/en/status">Service status</a> ·
+  <a href="https://blog.17ce.com/">Blog (中文)</a>
 </p>
 
-同一个网站，为什么有的地区打开很快，有的地区却超时？17CE 通过分布在不同地区和运营商网络中的探针，帮助开发者和运维团队比较 DNS 解析、网络时延和 HTTP 响应，定位访问异常并持续跟踪变化。
+Why does a site load quickly in one region and time out in another? 17CE probes measure DNS resolution, network latency, and HTTP response times across regions and providers. Compare results to pinpoint where requests slow down and track changes over time.
 
-## 从这里开始
+## Get started
 
-| 项目 | 你可以做什么 | 入口 |
+| Project | What you can do | Resources |
 | --- | --- | --- |
-| **17CE Platform** | 对比多地测速结果，用 Ping 和路由追踪排查异常，配置持续监控 | [网站测速](https://www.17ce.com/) · [分布式监控](https://www.17ce.com/doc/manual/distributed-monitoring.html) |
-| **17CE Probe** | 将 Linux 服务器接入检测网络，运行探针并查看日志 | [探针部署](https://www.17ce.com/download#probe) · [Docker 快速开始](https://github.com/17ce-com/.github/blob/master/docs/probe.md) |
-| **开发者工具** | 在自己的服务中管理检测任务，或实时接收各节点的检测结果 | [任务 API v2](https://www.17ce.com/doc/api) · [WebSocket](https://www.17ce.com/doc/api/websocket.html) |
-| **开发者文档** | 选择接入方式、查阅参数、贡献示例 | [开发者指南](https://github.com/17ce-com/.github/blob/master/docs/README.md) · [产品手册](https://www.17ce.com/doc/guide/overview.html) |
+| **17CE Platform** | Compare website performance, investigate network paths with ping and traceroute, and schedule recurring checks. | [Website speed test](https://www.17ce.com/en) · [Distributed monitoring](https://www.17ce.com/en/doc/manual/distributed-monitoring.html) |
+| **17CE Probe** | Connect a Linux server to the network, run checks, and inspect logs. | [Install a probe](https://www.17ce.com/en/download#probe) · [Docker quickstart](https://github.com/17ce-com/.github/blob/master/docs/probe.md) |
+| **Developer tools** | Manage test jobs from your application or stream results from individual probes. | [Task API v2](https://www.17ce.com/en/doc/api) · [WebSocket API](https://www.17ce.com/en/doc/api/websocket.html) |
+| **Documentation** | Choose an integration, look up parameters, or contribute an example. | [Developer guide](https://github.com/17ce-com/.github/blob/master/docs/README.md) · [Product manuals](https://www.17ce.com/en/doc/guide/overview.html) |
 
-## 参与开发
+## Contribute
 
-浏览 [公开仓库](https://github.com/orgs/17ce-com/repositories)，在对应项目提交 Issue 或 Pull Request。想补充部署示例、反馈文档错误，或提出 CLI、SDK 需求？欢迎[报告问题](https://github.com/17ce-com/.github/issues/new?template=bug_report.yml)或[提交建议](https://github.com/17ce-com/.github/issues/new?template=feature_request.yml)。
+Find a project in our [public repositories](https://github.com/orgs/17ce-com/repositories) to open an issue or a pull request. To share a deployment example, flag a documentation error, or request a CLI or SDK, [report a bug](https://github.com/17ce-com/.github/issues/new?template=bug_report.yml) or [suggest a feature](https://github.com/17ce-com/.github/issues/new?template=feature_request.yml).
 
-[贡献指南](https://github.com/17ce-com/.github/blob/master/CONTRIBUTING.md) · [社区行为规范](https://github.com/17ce-com/.github/blob/master/CODE_OF_CONDUCT.md) · [私下报告安全漏洞](https://github.com/17ce-com/.github/blob/master/SECURITY.md)
+[Contributing](https://github.com/17ce-com/.github/blob/master/CONTRIBUTING.md) · [Code of conduct](https://github.com/17ce-com/.github/blob/master/CODE_OF_CONDUCT.md) · [Report a vulnerability privately](https://github.com/17ce-com/.github/blob/master/SECURITY.md)

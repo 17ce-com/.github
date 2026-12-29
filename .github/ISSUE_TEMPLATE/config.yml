@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 私下报告安全漏洞
+  - name: Report a vulnerability privately · 私下报告漏洞 · 脆弱性の非公開報告
     url: https://github.com/17ce-com/.github/blob/master/SECURITY.md
-    about: 请勿在公开 Issue 中披露漏洞或凭据。
-  - name: 使用帮助与账号问题
-    url: https://www.17ce.com/help
-    about: 浏览常见问题，或通过官网客服咨询账号与计费事项。
+    about: Keep vulnerabilities and credentials out of public issues. 请勿公开漏洞或凭据。脆弱性や認証情報を公開しないでください。
+  - name: Help and account support · 使用与账号帮助 · ヘルプとアカウント
+    url: https://www.17ce.com/en/help
+    about: Contact support for account or billing questions. 账号与计费问题请联系客服。アカウントや請求についてはサポートにお問い合わせください。

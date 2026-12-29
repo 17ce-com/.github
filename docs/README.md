@@ -1,30 +1,32 @@
-# 17CE 开发者指南
+# 17CE developer guide
 
-[组织首页](https://github.com/17ce-com) · [产品手册](https://www.17ce.com/doc/guide/overview.html) · [帮助中心](https://www.17ce.com/help) · [服务状态](https://www.17ce.com/status)
+**English** · [简体中文](README.zh.md) · [日本語](README.ja.md)
 
-## 第一次使用 17CE Platform
+[Organization profile](https://github.com/17ce-com) · [Product manuals](https://www.17ce.com/en/doc/guide/overview.html) · [Help center](https://www.17ce.com/en/help) · [Service status](https://www.17ce.com/en/status)
 
-1. 打开[网站测速](https://www.17ce.com/)，输入你有权测试的完整网址。选取两个地区或运营商，保持请求方式和网络协议一致。
-2. 对比状态码、解析 IP、连接时间和首字节时间。若只有一条线路慢，先比较该线路的 DNS 结果，再用 Ping 和路由追踪查看网络路径。单次 Ping 超时不足以判断网站不可用。
-3. 需要跟踪波动时，按[分布式监控手册](https://www.17ce.com/doc/manual/distributed-monitoring.html)设置周期任务，记录异常发生的时间、时区和线路。
+## Run your first website test
 
-在线检测无需安装软件。要让自己的服务器参与执行平台分配的检测任务，请阅读 [17CE Probe 部署与维护](probe.md)。
+1. Open the [17CE Platform speed test](https://www.17ce.com/en) and enter the full URL of a site you have permission to test. Select two regions or providers. Use the same request method and IP version for both.
+2. Compare HTTP status codes, resolved IP addresses, connection times, and time to first byte. If only one network is slow, compare DNS answers first, then investigate the path with ping and traceroute. A single ping timeout does not establish that the site is down.
+3. To track changes, [schedule recurring checks](https://www.17ce.com/en/doc/manual/distributed-monitoring.html). Record the affected network, time, and time zone when an anomaly occurs.
 
-## 将检测结果接入应用
+You can run these checks in a browser. To let your own server execute tests for the platform, see [Deploy and maintain 17CE Probe](probe.md).
 
-先查看 [API 服务](https://www.17ce.com/api)和账号权限，确认调用额度和计费方式。根据业务选择一种接口，两种接口的认证参数不能混用。
+## Integrate with your application
 
-| 需求 | 接口 | 第一次调用如何验证 |
+Review the [API service](https://www.17ce.com/en/api), account permissions, quotas, and pricing before sending requests. Each interface has its own authentication parameters.
+
+| Goal | Interface | Verify your first request |
 | --- | --- | --- |
-| 从业务系统管理全链路任务 | [任务 API v2](https://www.17ce.com/doc/api) | 依文档提交登录表单，检查 JSON 中的 `rt` 是否为 `1`，再读取 `data.token`。HTTP 200 只代表请求收到了响应。 |
-| 一次检测中逐条处理节点结果 | [WebSocket 接口与示例](https://www.17ce.com/doc/api/websocket.html) | 认证成功后，向自有测试站点发起一次小范围 HTTP 检测，用 `txnid` 关联同一请求的事件，按[参数与结果附录](https://www.17ce.com/doc/api/appendix.html)解释返回值。 |
+| Manage end-to-end tasks from your application | [Task API v2](https://www.17ce.com/en/doc/api) | Submit the documented login form. Check that the JSON field `rt` is `1` before reading `data.token`. HTTP 200 alone does not confirm a successful login. |
+| Process each probe result as it arrives | [WebSocket API and examples](https://www.17ce.com/en/doc/api/websocket.html) | After authentication, run a small HTTP check against your own test site. Group events by `txnid` and interpret the fields using the [parameter and result reference](https://www.17ce.com/en/doc/api/appendix.html). |
 
-将凭据放在服务端。排查认证错误时，先核对系统时钟、接口版本和必填字段，日志中隐藏账号、令牌、签名及完整请求头。
+Keep credentials on the server. For authentication failures, check the system clock, API version, and required fields. Omit account details, tokens, signatures, and full request headers from logs.
 
-### CLI 与 SDK
+### CLI and SDKs
 
-当前可从 WebSocket 文档获取 Node.js、Python 和 HTML 示例。需要命令行工具或特定语言的 SDK 时，请在[功能建议](https://github.com/17ce-com/.github/issues/new?template=feature_request.yml)中提供运行环境、期望的调用方式和脱敏后的输出示例。正式发布的源码以[公开仓库列表](https://github.com/orgs/17ce-com/repositories)为准。
+The WebSocket documentation includes Node.js, Python, and HTML examples. To [request a CLI or SDK](https://github.com/17ce-com/.github/issues/new?template=feature_request.yml), include your runtime, the command or method you want to call, and sample output with sensitive data removed. Browse the [public repositories](https://github.com/orgs/17ce-com/repositories) for published source code.
 
-## 一起完善文档
+## Improve the documentation
 
-[本地开发与提交 PR](../CONTRIBUTING.md) · [仓库规范与发布流程](maintainers.md) · [安全报告](../SECURITY.md)
+[Local setup and pull requests](../CONTRIBUTING.md) · [Repository standards and releases](maintainers.md) · [Security reports](../SECURITY.md)

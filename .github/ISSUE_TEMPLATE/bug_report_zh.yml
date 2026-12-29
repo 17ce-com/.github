@@ -1,0 +1,41 @@
+name: 问题反馈 · 简体中文
+description: 报告可复现的错误、部署问题或文档勘误
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜索已有 Issue。移除凭据、内部地址和节点身份信息。
+        疑似漏洞请按[安全报告政策](https://github.com/17ce-com/.github/blob/master/SECURITY.zh.md)私下提交。
+  - type: input
+    id: component
+    attributes:
+      label: 受影响的项目和版本
+      placeholder: 例如 Probe v4、API 文档页面地址或提交号
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 写明操作顺序。若是文档问题，请指出章节和原文。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 可附脱敏的错误信息、日志或截图。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 如适用，请注明操作系统、架构、安装方式、发生时间和时区，以及地区、运营商或 IP 协议版本。
