@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私下报告安全漏洞
+    url: https://github.com/17ce-com/.github/blob/master/SECURITY.md
+    about: 请勿在公开 Issue 中披露漏洞或凭据。
+  - name: 使用帮助与账号问题
+    url: https://www.17ce.com/help
+    about: 浏览常见问题，或通过官网客服咨询账号与计费事项。

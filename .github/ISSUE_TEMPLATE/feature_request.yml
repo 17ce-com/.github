@@ -1,0 +1,33 @@
+name: 功能建议 · Feature request
+description: 说明使用场景、希望解决的问题和验收方法
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜索相似建议。示例请使用虚构数据，勿填写账号、密钥和内部地址。
+  - type: input
+    id: component
+    attributes:
+      label: 项目或模块
+      placeholder: 例如 API、探针、CLI、SDK 或开发者文档
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景与当前困难
+      description: 你想完成什么？在哪一步遇到了限制？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望行为与验收方法
+      description: 举一个输入、操作和预期输出的例子。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 现有替代方案和兼容性要求
